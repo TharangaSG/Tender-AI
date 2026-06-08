@@ -67,6 +67,12 @@ You will need to set up required environment variables. Create a `.env` file in 
 ```env
 MONGODB_URI=mongodb://localhost:27017/tender_ai
 GROQ_API_KEY=your_groq_api_key_here
+
+# Optional: LangSmith Tracing
+LANGCHAIN_TRACING_V2=true
+LANGCHAIN_API_KEY=your_langsmith_api_key
+LANGCHAIN_PROJECT=tender-ai
+
 # Add other variables as defined in src/tender_ai/config.py
 ```
 

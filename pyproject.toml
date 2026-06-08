@@ -22,6 +22,7 @@ dependencies = [
     "langchain-groq>=0.2.1",
     "fastapi[standard]>=0.115.6",
     "weasyprint>=63.0",
+    "langsmith>=0.1.0",
 ]
 
 [build-system]
