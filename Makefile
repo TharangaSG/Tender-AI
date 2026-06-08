@@ -16,6 +16,10 @@ scrape:
 analyze:
 	uv run python main.py --analyze-only
 
+# Run the FastAPI server
+serve:
+	uv run uvicorn tender_ai.api.main:app --reload --port 8000
+
 # Start a local MongoDB instance using Docker
 db-up:
 	docker compose up -d

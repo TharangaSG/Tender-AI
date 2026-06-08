@@ -10,7 +10,6 @@ from tender_ai.db.models import DownloadedFile, TenderMetadata
 from tender_ai.agents.extractor import PDFExtractor
 from tender_ai.agents.classifier import TenderClassifier
 
-# Load environment variables
 load_dotenv()
 
 logging.basicConfig(
@@ -38,7 +37,7 @@ async def analyze_tenders():
     classifier = TenderClassifier()
     
     # Find all downloaded PDF files that haven't been extracted yet
-    # We will just process the first 5 for testing
+    # process the first 5 for testing
     unprocessed_files = await DownloadedFile.find(
         DownloadedFile.extracted_text == None,
         DownloadedFile.file_type == "bidding_doc"
@@ -51,7 +50,7 @@ async def analyze_tenders():
     for file_doc in unprocessed_files:
         logger.info(f"Processing {file_doc.file_path}")
         
-        # 1. Extract Markdown using Docling
+        # Extract Markdown using Docling
         markdown_text = extractor.extract_to_markdown(file_doc.file_path)
         if not markdown_text:
             continue
@@ -73,14 +72,13 @@ async def analyze_tenders():
             f.write(markdown_text)
         logger.info(f"Saved extracted Markdown -> {md_path}")
         
-        # 2. Get the related TenderMetadata
+        # Get the related TenderMetadata
         tender = await TenderMetadata.find_one(
             TenderMetadata.source_site == file_doc.source_site,
             TenderMetadata.ref_no == file_doc.tender_ref_no
         )
         
         if tender and not tender.is_analyzed:
-            # 3. Analyze with Langchain + Groq Llama3.3
             analysis_result = await classifier.analyze(markdown_text)
             if analysis_result:
                 tender.is_analyzed = True
@@ -110,16 +108,12 @@ async def main():
     await init_db()
     
     if not args.analyze_only:
-        # Step 1: Scrape
         await run_scrapers()
         
     if not args.scrape_only:
-        # Step 2: Analyze using AI
         await analyze_tenders()
         
     logger.info("Pipeline finished.")
 
 if __name__ == "__main__":
-    if sys.platform == 'win32':
-        asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
     asyncio.run(main())

@@ -38,9 +38,9 @@ class TenderClassifier:
     async def analyze(self, markdown_text: str) -> TenderAnalysis | None:
         logger.info("Analyzing document with LLM...")
         try:
-            # Note: We might need to truncate markdown_text if it exceeds the context window of Llama3
+            # Note: truncate markdown_text if it exceeds the context window of Llama3
             # Llama3 70B on Groq has an 8k context window.
-            # We'll truncate roughly to the first 25000 characters to be safe.
+            # truncate roughly to the first 25000 characters to be safe.
             truncated_text = markdown_text[:25000] 
             
             result: TenderAnalysis = await self.chain.ainvoke({"document_text": truncated_text})

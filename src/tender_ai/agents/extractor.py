@@ -6,7 +6,6 @@ logger = logging.getLogger(__name__)
 
 class PDFExtractor:
     def __init__(self):
-        # Docling converter initializes AI models for parsing layouts and tables
         self.converter = DocumentConverter()
 
     def extract_to_markdown(self, file_path: str) -> str | None:
@@ -21,7 +20,6 @@ class PDFExtractor:
             
         logger.info(f"Extracting text from {file_path} using docling...")
         try:
-            # Docling handles everything, preserving layout and tables perfectly
             result = self.converter.convert(file_path)
             markdown_text = result.document.export_to_markdown()
             return markdown_text
